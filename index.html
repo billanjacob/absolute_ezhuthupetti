@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Absolute Ezhuthupetti - Notepad</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Tahoma, 'MS Sans Serif', Arial, sans-serif;
+      font-size: 11px;
+      background-color: #3a6ea5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 10px 56px;
+    }
+
+    /* ── XP Window shell ── */
+    .xp-window {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      border: 3px solid #0040c0;
+      border-radius: 8px 8px 3px 3px;
+      box-shadow: 4px 4px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ── Title bar ── */
+    .title-bar {
+      background: linear-gradient(to bottom,
+          #1664d8 0%, #1050c8 45%, #2878d4 46%, #1664d8 100%);
+      padding: 4px 6px;
+      border-radius: 6px 6px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .title-text {
+      color: #fff;
+      font-weight: bold;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+    }
+
+    .title-icon {
+      width: 16px;
+      height: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .title-controls {
+      display: flex;
+      gap: 2px;
+    }
+
+    .ctrl-btn {
+      width: 21px;
+      height: 21px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+      line-height: 1;
+    }
+
+    .ctrl-btn.min,
+    .ctrl-btn.max {
+      background: linear-gradient(to bottom, #5ba0e8, #3a80c8);
+    }
+
+    .ctrl-btn.close {
+      background: linear-gradient(to bottom, #e05050, #b82020);
+    }
+
+    .ctrl-btn:hover.min,
+    .ctrl-btn:hover.max { background: linear-gradient(to bottom, #7ab8f8, #5a98e0); }
+    .ctrl-btn:hover.close { background: linear-gradient(to bottom, #f06060, #d03030); }
+    .ctrl-btn:active { filter: brightness(0.85); }
+
+    /* ── Menu bar ── */
+    .menubar {
+      background: #ece9d8;
+      border-bottom: 1px solid #aca899;
+      padding: 2px 2px;
+      display: flex;
+      flex-shrink: 0;
+    }
+
+    .menu-item {
+      padding: 3px 8px;
+      font-size: 11px;
+      cursor: default;
+      color: #000;
+      font-family: Tahoma, sans-serif;
+    }
+
+    .menu-item:hover {
+      background: #316ac5;
+      color: #fff;
+    }
+
+    /* ── Main Notepad area ── */
+    .notepad-area {
+      background: #fff;
+      border: 2px solid;
+      border-color: #808080 #d4d0c8 #d4d0c8 #808080;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Compose textarea — looks just like Notepad's edit area */
+    #noteInput {
+      width: 100%;
+      min-height: 160px;
+      border: none;
+      border-bottom: 1px dashed #c8c0b0;
+      outline: none;
+      resize: none;
+      font-family: 'Lucida Console', 'Courier New', monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #000;
+      background: #fff;
+      padding: 6px 8px;
+    }
+
+    /* Toolbar strip with Save button — like Notepad's minimal toolbar */
+    .notepad-toolbar {
+      background: #ece9d8;
+      border-bottom: 1px solid #aca899;
+      border-top: 1px solid #fff;
+      padding: 3px 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .notepad-toolbar span {
+      font-size: 11px;
+      color: #555;
+      margin-right: 4px;
+    }
+
+    .xp-btn {
+      background: linear-gradient(to bottom, #f4f0e4, #ddd9cc);
+      border: 2px solid;
+      border-color: #fff #808080 #808080 #fff;
+      outline: 1px solid #aca899;
+      padding: 2px 12px;
+      font-family: Tahoma, sans-serif;
+      font-size: 11px;
+      cursor: pointer;
+      min-width: 70px;
+    }
+
+    .xp-btn:hover {
+      background: linear-gradient(to bottom, #ddeeff, #b8d4f8);
+      outline-color: #316ac5;
+    }
+
+    .xp-btn:active {
+      background: linear-gradient(to bottom, #c8c8c0, #d8d4c8);
+      border-color: #808080 #fff #fff #808080;
+    }
+
+    .xp-btn:disabled {
+      color: #808080;
+      text-shadow: 1px 1px 0 #fff;
+      cursor: default;
+      background: linear-gradient(to bottom, #f4f0e4, #ddd9cc);
+    }
+
+    /* ── Saved notes section ── */
+    .notes-header {
+      background: #ece9d8;
+      border-bottom: 1px solid #aca899;
+      border-top: 1px solid #fff;
+      padding: 2px 8px;
+      font-size: 10px;
+      color: #555;
+      font-family: Tahoma, sans-serif;
+      flex-shrink: 0;
+    }
+
+    .notes-list {
+      flex: 1;
+      background: #fff;
+      overflow-y: auto;
+    }
+
+    .note-card {
+      border-bottom: 1px solid #e8e4d8;
+      padding: 5px 8px;
+    }
+
+    .note-card:last-child {
+      border-bottom: none;
+    }
+
+    .note-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+
+    .note-time {
+      font-size: 10px;
+      color: #808080;
+      font-family: Tahoma, sans-serif;
+    }
+
+    .note-actions {
+      display: flex;
+      gap: 2px;
+    }
+
+    .icon-btn {
+      background: linear-gradient(to bottom, #f4f0e4, #ddd9cc);
+      border: 2px solid;
+      border-color: #fff #808080 #808080 #fff;
+      outline: 1px solid #aca899;
+      font-size: 10px;
+      cursor: pointer;
+      padding: 1px 5px;
+      font-family: Tahoma, sans-serif;
+    }
+
+    .icon-btn:hover {
+      background: linear-gradient(to bottom, #ddeeff, #b8d4f8);
+      outline-color: #316ac5;
+    }
+
+    .icon-btn:active {
+      border-color: #808080 #fff #fff #808080;
+    }
+
+    .note-content {
+      font-family: 'Lucida Console', 'Courier New', monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #000;
+    }
+
+    /* Inline edit */
+    .note-edit-area {
+      width: 100%;
+      min-height: 55px;
+      border: 2px solid;
+      border-color: #808080 #d4d0c8 #d4d0c8 #808080;
+      padding: 4px;
+      font-family: 'Lucida Console', 'Courier New', monospace;
+      font-size: 11px;
+      resize: vertical;
+      outline: none;
+      background: #fff;
+    }
+
+    .note-edit-actions {
+      display: flex;
+      gap: 4px;
+      justify-content: flex-end;
+      margin-top: 3px;
+    }
+
+    /* Empty state */
+    .empty {
+      text-align: center;
+      color: #aaa;
+      font-size: 11px;
+      padding: 24px;
+      font-family: Tahoma, sans-serif;
+    }
+
+    /* ── Status bar ── */
+    .statusbar {
+      background: #ece9d8;
+      border-top: 1px solid #aca899;
+      padding: 2px 4px;
+      display: flex;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .statusbar-panel {
+      border: 2px solid;
+      border-color: #808080 #fff #fff #808080;
+      padding: 1px 6px;
+      font-size: 10px;
+      font-family: Tahoma, sans-serif;
+      color: #333;
+      min-height: 18px;
+    }
+
+    .statusbar-panel.main { flex: 1; }
+    .statusbar-panel.error { color: #cc0000; }
+
+    /* ── Taskbar ── */
+    .xp-taskbar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 40px;
+      background: linear-gradient(to bottom, #2a68c4, #1a58b4 50%, #0d4aa0);
+      border-top: 1px solid #5080d0;
+      display: flex;
+      align-items: center;
+      padding: 0 4px;
+      gap: 4px;
+      z-index: 1000;
+    }
+
+    .start-btn {
+      height: 32px;
+      background: linear-gradient(to bottom, #5cc830, #3aaa18 50%, #2e8e10);
+      border: 1px solid #1a6010;
+      border-radius: 14px;
+      padding: 0 14px 0 8px;
+      color: #fff;
+      font-family: Tahoma, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      font-style: italic;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+    }
+
+    .taskbar-window {
+      height: 28px;
+      background: linear-gradient(to bottom, #4080d0, #2060b0);
+      border: 1px solid;
+      border-color: #6098e0 #1848a0 #1848a0 #6098e0;
+      color: #fff;
+      font-family: Tahoma, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+    }
+
+    .taskbar-clock {
+      margin-left: auto;
+      color: #fff;
+      font-size: 11px;
+      font-family: Tahoma, sans-serif;
+      background: rgba(0, 20, 80, 0.4);
+      border: 1px inset rgba(0, 0, 0, 0.4);
+      padding: 2px 10px;
+      text-align: center;
+      min-width: 55px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="xp-window">
+
+    <!-- Title bar -->
+    <div class="title-bar">
+      <div class="title-text">
+        <span class="title-icon">📋</span>
+        Absolute Ezhuthupetti - Notepad
+      </div>
+      <div class="title-controls">
+        <button class="ctrl-btn min" title="Minimize">&#8211;</button>
+        <button class="ctrl-btn max" title="Maximize">&#9633;</button>
+        <button class="ctrl-btn close" title="Close">&#10005;</button>
+      </div>
+    </div>
+
+    <!-- Menu bar -->
+    <div class="menubar">
+      <span class="menu-item">File</span>
+      <span class="menu-item">Edit</span>
+      <span class="menu-item">Format</span>
+      <span class="menu-item">View</span>
+      <span class="menu-item">Help</span>
+    </div>
+
+    <!-- Notepad main area -->
+    <div class="notepad-area">
+
+      <!-- Compose area — the "document" you're editing -->
+      <textarea id="noteInput" placeholder="Type here…" spellcheck="false"></textarea>
+
+      <!-- Save toolbar strip -->
+      <div class="notepad-toolbar">
+        <span>New note:</span>
+        <button class="xp-btn" id="saveBtn">Save</button>
+      </div>
+
+      <!-- Saved notes header -->
+      <div class="notes-header">Saved Notes</div>
+
+      <!-- Notes list — rendered like document entries -->
+      <div class="notes-list" id="notesList">
+        <p class="empty" id="emptyMsg">No notes yet.</p>
+      </div>
+
+    </div>
+
+    <!-- Status bar -->
+    <div class="statusbar">
+      <div class="statusbar-panel main" id="status"></div>
+      <div class="statusbar-panel" id="lineCol">Ln 1, Col 1</div>
+    </div>
+
+  </div>
+
+  <!-- Taskbar -->
+  <div class="xp-taskbar">
+    <button class="start-btn">&#x1F4BB; start</button>
+    <div class="taskbar-window">📋 Absolute Ezhuthupetti - Notepad</div>
+    <div class="taskbar-clock" id="clock">12:00 PM</div>
+  </div>
+
+  <script>
+    // Clock
+    function updateClock() {
+      const now = new Date()
+      document.getElementById('clock').textContent =
+        now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    }
+    updateClock()
+    setInterval(updateClock, 10000)
+
+    // Ln / Col counter
+    const lineColEl = document.getElementById('lineCol')
+    const inputEl = document.getElementById('noteInput')
+    inputEl.addEventListener('keyup', updateLineCol)
+    inputEl.addEventListener('click', updateLineCol)
+    function updateLineCol() {
+      const text = inputEl.value.substring(0, inputEl.selectionStart)
+      const lines = text.split('\n')
+      lineColEl.textContent = `Ln ${lines.length}, Col ${lines[lines.length - 1].length + 1}`
+    }
+  </script>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
+
+    const SUPABASE_URL = 'https://fqjunawhkqmbvfvrzhcr.supabase.co'
+    const SUPABASE_KEY = 'sb_publishable_FSlG31nxxP07JXBypzhjIQ_iUmiiOZA'
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY)
+
+    const noteInput = document.getElementById('noteInput')
+    const saveBtn = document.getElementById('saveBtn')
+    const notesList = document.getElementById('notesList')
+    const emptyMsg = document.getElementById('emptyMsg')
+    const status = document.getElementById('status')
+
+    function formatDate(iso) {
+      return new Date(iso).toLocaleString(undefined, {
+        month: 'short', day: 'numeric', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      })
+    }
+
+    function setStatus(msg, isError = false) {
+      status.textContent = msg
+      status.className = 'statusbar-panel main' + (isError ? ' error' : '')
+    }
+
+    function renderNote(note) {
+      const card = document.createElement('div')
+      card.className = 'note-card'
+      card.dataset.id = note.id
+
+      const meta = document.createElement('div')
+      meta.className = 'note-meta'
+
+      const time = document.createElement('span')
+      time.className = 'note-time'
+      time.textContent = formatDate(note.created_at)
+
+      const actions = document.createElement('div')
+      actions.className = 'note-actions'
+
+      const copy = document.createElement('button')
+      copy.className = 'icon-btn'
+      copy.textContent = 'Copy'
+      copy.addEventListener('click', () => {
+        navigator.clipboard.writeText(note.content).then(() => {
+          const orig = copy.textContent
+          copy.textContent = 'Copied!'
+          setTimeout(() => { copy.textContent = orig }, 1500)
+        })
+      })
+
+      const edit = document.createElement('button')
+      edit.className = 'icon-btn'
+      edit.textContent = 'Edit'
+      edit.addEventListener('click', () => startEdit(note, card, content))
+
+      actions.appendChild(copy)
+      actions.appendChild(edit)
+      meta.appendChild(time)
+      meta.appendChild(actions)
+
+      const content = document.createElement('div')
+      content.className = 'note-content'
+      content.textContent = note.content
+
+      card.appendChild(meta)
+      card.appendChild(content)
+      return card
+    }
+
+    function startEdit(note, card, contentEl) {
+      const textarea = document.createElement('textarea')
+      textarea.className = 'note-edit-area'
+      textarea.value = contentEl.textContent
+
+      const editActions = document.createElement('div')
+      editActions.className = 'note-edit-actions'
+
+      const cancelBtn = document.createElement('button')
+      cancelBtn.className = 'xp-btn'
+      cancelBtn.textContent = 'Cancel'
+      cancelBtn.addEventListener('click', () => {
+        card.replaceChild(contentEl, textarea)
+        editActions.remove()
+      })
+
+      const updateBtn = document.createElement('button')
+      updateBtn.className = 'xp-btn'
+      updateBtn.textContent = 'Update'
+      updateBtn.addEventListener('click', () =>
+        updateNote(note.id, textarea.value.trim(), contentEl, textarea, editActions))
+
+      editActions.appendChild(cancelBtn)
+      editActions.appendChild(updateBtn)
+      card.replaceChild(textarea, contentEl)
+      card.appendChild(editActions)
+      textarea.focus()
+    }
+
+    async function updateNote(id, newContent, contentEl, textarea, editActions) {
+      if (!newContent) return
+      setStatus('Saving…')
+      const { error } = await supabase.from('tbl_notes').update({ content: newContent }).eq('id', id)
+      if (error) { setStatus('Failed to update.', true); return }
+      contentEl.textContent = newContent
+      const card = textarea.parentElement
+      card.replaceChild(contentEl, textarea)
+      editActions.remove()
+      setStatus('')
+    }
+
+    async function loadNotes() {
+      setStatus('Loading…')
+      const { data, error } = await supabase
+        .from('tbl_notes').select('*').order('created_at', { ascending: false })
+      if (error) { setStatus('Failed to load notes.', true); return }
+      notesList.innerHTML = ''
+      setStatus('')
+      if (!data.length) {
+        notesList.appendChild(emptyMsg)
+        emptyMsg.style.display = 'block'
+        return
+      }
+      emptyMsg.style.display = 'none'
+      data.forEach(note => notesList.appendChild(renderNote(note)))
+    }
+
+    const MAX_NOTES = 30
+
+    async function saveNote() {
+      const content = noteInput.value.trim()
+      if (!content) return
+      saveBtn.disabled = true
+      setStatus('Saving…')
+
+      const { data: existing, error: fetchErr } = await supabase
+        .from('tbl_notes').select('id').order('created_at', { ascending: true })
+      if (fetchErr) { saveBtn.disabled = false; setStatus('Failed to save.', true); return }
+
+      if (existing.length >= MAX_NOTES) {
+        const overflow = existing.slice(0, existing.length - MAX_NOTES + 1)
+        const ids = overflow.map(n => n.id)
+        await supabase.from('tbl_notes').delete().in('id', ids)
+        ids.forEach(id => {
+          const el = notesList.querySelector(`[data-id="${id}"]`)
+          if (el) el.remove()
+        })
+      }
+
+      const { data, error } = await supabase
+        .from('tbl_notes').insert([{ content }]).select().single()
+      saveBtn.disabled = false
+      if (error) { setStatus('Failed to save.', true); return }
+
+      noteInput.value = ''
+      setStatus('')
+      emptyMsg.style.display = 'none'
+      notesList.insertBefore(renderNote(data), notesList.firstChild)
+    }
+
+    saveBtn.addEventListener('click', saveNote)
+    noteInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) saveNote()
+    })
+
+    loadNotes()
+  </script>
+
+</body>
+
+</html>

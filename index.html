@@ -253,6 +253,11 @@
     .note-card {
       border-bottom: 1px solid #e8e4d8;
       padding: 5px 8px;
+      transition: background-color 0.1s;
+    }
+
+    .note-card:hover {
+      background-color: #ddeeff;
     }
 
     .note-card:last-child {
@@ -360,6 +365,144 @@
 
     .statusbar-panel.error {
       color: #cc0000;
+    }
+
+    /* ── Start menu ── */
+    .start-menu {
+      display: none;
+      position: fixed;
+      bottom: 40px;
+      left: 0;
+      width: 280px;
+      background: linear-gradient(to bottom, #1a58b4, #1248a0);
+      border: 2px solid #0a3080;
+      border-radius: 6px 6px 0 0;
+      box-shadow: 4px -4px 16px rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      overflow: hidden;
+      font-family: Tahoma, sans-serif;
+    }
+
+    .start-menu.open {
+      display: block;
+    }
+
+    .start-menu-header {
+      background: linear-gradient(to right, #2060c0, #0d4aa0);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #0a3080;
+    }
+
+    .start-menu-avatar {
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .start-menu-username {
+      color: #fff;
+      font-size: 13px;
+      font-weight: bold;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+    }
+
+    .start-menu-body {
+      display: flex;
+      min-height: 180px;
+    }
+
+    .start-menu-left {
+      flex: 1;
+      background: #fff;
+      padding: 6px 0;
+    }
+
+    .start-menu-right {
+      width: 110px;
+      background: #3060b8;
+      padding: 6px 0;
+    }
+
+    .start-entry {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      cursor: default;
+      font-size: 11px;
+      color: #000;
+      user-select: none;
+    }
+
+    .start-entry:hover {
+      background: #316ac5;
+      color: #fff;
+    }
+
+    .start-entry .s-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .start-entry-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      cursor: default;
+      font-size: 11px;
+      color: #fff;
+      user-select: none;
+    }
+
+    .start-entry-right:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    .start-entry-right .s-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .start-menu-sep {
+      height: 1px;
+      background: #c0bab0;
+      margin: 4px 0;
+    }
+
+    .start-menu-sep-right {
+      height: 1px;
+      background: rgba(255,255,255,0.2);
+      margin: 4px 0;
+    }
+
+    .start-menu-footer {
+      background: linear-gradient(to bottom, #1a50b0, #0d40a0);
+      border-top: 1px solid #0a3080;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .start-footer-btn {
+      background: linear-gradient(to bottom, #4878d0, #2858b0);
+      border: 1px solid #1838a0;
+      border-radius: 3px;
+      color: #fff;
+      font-family: Tahoma, sans-serif;
+      font-size: 11px;
+      padding: 4px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .start-footer-btn:hover {
+      background: linear-gradient(to bottom, #5888e0, #3868c0);
     }
 
     /* ── Taskbar ── */
@@ -900,9 +1043,52 @@
 
   </div>
 
+  <!-- Start Menu -->
+  <div class="start-menu" id="startMenu">
+    <div class="start-menu-header">
+      <div class="start-menu-avatar">👤</div>
+      <div class="start-menu-username">User</div>
+    </div>
+    <div class="start-menu-body">
+      <div class="start-menu-left">
+        <div class="start-entry" id="smNotepad">
+          <span class="s-icon">📋</span>
+          <span>Absolute Ezhuthupetti</span>
+        </div>
+        <div class="start-menu-sep"></div>
+        <div class="start-entry" id="smHelp">
+          <span class="s-icon">❓</span>
+          <span>Help and Support</span>
+        </div>
+        <div class="start-entry" id="smAbout">
+          <span class="s-icon">ℹ️</span>
+          <span>About</span>
+        </div>
+      </div>
+      <div class="start-menu-right">
+        <div class="start-entry-right">
+          <span class="s-icon">🖥️</span>
+          <span>My Computer</span>
+        </div>
+        <div class="start-entry-right">
+          <span class="s-icon">📄</span>
+          <span>My Documents</span>
+        </div>
+        <div class="start-menu-sep-right"></div>
+        <div class="start-entry-right">
+          <span class="s-icon">🔧</span>
+          <span>Control Panel</span>
+        </div>
+      </div>
+    </div>
+    <div class="start-menu-footer">
+      <button class="start-footer-btn" id="smShutdown">🔴 Turn Off Computer</button>
+    </div>
+  </div>
+
   <!-- Taskbar -->
   <div class="xp-taskbar">
-    <button class="start-btn">&#x1F4BB; start</button>
+    <button class="start-btn" id="startBtn">&#x1F4BB; start</button>
     <div class="taskbar-window" id="taskbarBtn">📋 Absolute Ezhuthupetti - Notepad</div>
     <div class="taskbar-clock" id="clock">12:00 PM</div>
   </div>
@@ -1131,10 +1317,123 @@
       isMaximized ? doRestoreFromMax() : doMaximize()
     })
 
+    // ── Close window ────────────────────────────────────────────────────────
+    let isClosed = false
+
+    function doClose() {
+      if (isAnimating) return
+      isAnimating = true
+
+      const tr = taskbarBtn.getBoundingClientRect()
+      const wr = win.getBoundingClientRect()
+      const tx = tr.left + tr.width / 2 - (wr.left + wr.width / 2)
+      const ty = tr.top + tr.height / 2 - (wr.top + wr.height / 2)
+      const sx = Math.max(0.04, tr.width / wr.width)
+      const sy = Math.max(0.04, tr.height / wr.height)
+
+      win.style.transition = `transform ${ANIM_MS}ms ease-in, opacity ${ANIM_MS}ms ease-in`
+      win.style.transformOrigin = '50% 50%'
+      win.style.transform = `translate(${tx}px,${ty}px) scale(${sx},${sy})`
+      win.style.opacity = '0'
+
+      setTimeout(() => {
+        win.style.display = 'none'
+        win.style.transition = 'none'
+        win.style.transform = ''
+        win.style.opacity = ''
+        taskbarBtn.classList.add('inactive')
+        isClosed = true
+        isMinimized = false
+        isAnimating = false
+      }, ANIM_MS + 20)
+    }
+
+    function doOpenFromClose() {
+      if (!isClosed || isAnimating) return
+      isAnimating = true
+      win.style.display = 'flex'
+
+      const wr = win.getBoundingClientRect()
+      const tr = taskbarBtn.getBoundingClientRect()
+      const tx = tr.left + tr.width / 2 - (wr.left + wr.width / 2)
+      const ty = tr.top + tr.height / 2 - (wr.top + wr.height / 2)
+      const sx = Math.max(0.04, tr.width / wr.width)
+      const sy = Math.max(0.04, tr.height / wr.height)
+
+      win.style.transition = 'none'
+      win.style.transformOrigin = '50% 50%'
+      win.style.transform = `translate(${tx}px,${ty}px) scale(${sx},${sy})`
+      win.style.opacity = '0'
+      win.offsetHeight
+
+      win.style.transition = `transform ${ANIM_MS}ms ease-out, opacity ${ANIM_MS}ms ease-out`
+      win.style.transform = ''
+      win.style.opacity = ''
+
+      setTimeout(() => {
+        win.style.transition = ''
+        taskbarBtn.classList.remove('inactive')
+        isClosed = false
+        isAnimating = false
+      }, ANIM_MS + 20)
+    }
+
     // ── Wire up buttons ─────────────────────────────────────────────────────
     minBtn.addEventListener('click', doMinimize)
-    taskbarBtn.addEventListener('click', doRestoreFromMinimize)
+    win.querySelector('.title-controls .close').addEventListener('click', doClose)
+    taskbarBtn.addEventListener('click', () => {
+      if (isClosed) doOpenFromClose()
+      else doRestoreFromMinimize()
+    })
     maxBtn.addEventListener('click', () => isMaximized ? doRestoreFromMax() : doMaximize())
+
+    // ── Start menu ──────────────────────────────────────────────────────────
+    const startBtn = document.getElementById('startBtn')
+    const startMenu = document.getElementById('startMenu')
+
+    function toggleStartMenu(e) {
+      e.stopPropagation()
+      startMenu.classList.toggle('open')
+    }
+
+    function closeStartMenu() {
+      startMenu.classList.remove('open')
+    }
+
+    startBtn.addEventListener('click', toggleStartMenu)
+    document.addEventListener('click', e => {
+      if (!startMenu.contains(e.target)) closeStartMenu()
+    })
+
+    document.getElementById('smNotepad').addEventListener('click', () => {
+      closeStartMenu()
+      if (isClosed) doOpenFromClose()
+      else if (isMinimized) doRestoreFromMinimize()
+    })
+
+    document.getElementById('smHelp').addEventListener('click', () => {
+      closeStartMenu()
+      if (isClosed) doOpenFromClose()
+      else if (isMinimized) doRestoreFromMinimize()
+      setTimeout(() => {
+        showHelpTopic('overview')
+        document.getElementById('helpOverlay').classList.add('visible')
+      }, isClosed || isMinimized ? ANIM_MS + 40 : 0)
+    })
+
+    document.getElementById('smAbout').addEventListener('click', () => {
+      closeStartMenu()
+      if (isClosed) doOpenFromClose()
+      else if (isMinimized) doRestoreFromMinimize()
+      setTimeout(() => {
+        document.getElementById('aboutOverlay').classList.add('visible')
+      }, isClosed || isMinimized ? ANIM_MS + 40 : 0)
+    })
+
+    document.getElementById('smShutdown').addEventListener('click', () => {
+      closeStartMenu()
+      doClose()
+    })
 
     // ── Help dialog ─────────────────────────────────────────────────────────
     const HELP_TOPICS = {

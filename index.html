@@ -544,6 +544,132 @@
       justify-content: center;
     }
 
+    /* ── Help dialog ── */
+    .help-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .help-overlay.visible {
+      display: flex;
+    }
+
+    .help-dialog {
+      border: 3px solid #0040c0;
+      border-radius: 6px 6px 3px 3px;
+      box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.6);
+      width: 480px;
+      max-width: calc(100vw - 24px);
+      display: flex;
+      flex-direction: column;
+      font-family: Tahoma, sans-serif;
+    }
+
+    .help-titlebar {
+      background: linear-gradient(to bottom, #2a7de0 0%, #0d4ec8 100%);
+      padding: 4px 6px;
+      border-radius: 4px 4px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .help-titlebar span {
+      color: #fff;
+      font-weight: bold;
+      font-size: 12px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+    }
+
+    .help-body {
+      background: #fff;
+      border: 2px solid;
+      border-color: #808080 #d4d0c8 #d4d0c8 #808080;
+      display: flex;
+      max-height: 60vh;
+      overflow: hidden;
+    }
+
+    .help-sidebar {
+      width: 140px;
+      flex-shrink: 0;
+      background: #ece9d8;
+      border-right: 1px solid #aca899;
+      overflow-y: auto;
+    }
+
+    .help-topic {
+      padding: 7px 10px;
+      font-size: 11px;
+      cursor: default;
+      color: #000;
+      border-bottom: 1px solid #d4d0c8;
+      user-select: none;
+    }
+
+    .help-topic:hover {
+      background: #316ac5;
+      color: #fff;
+    }
+
+    .help-topic.active {
+      background: #316ac5;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .help-content {
+      flex: 1;
+      padding: 12px 14px;
+      overflow-y: auto;
+      font-size: 11px;
+      line-height: 1.7;
+      color: #000;
+    }
+
+    .help-content h3 {
+      font-size: 12px;
+      margin-bottom: 8px;
+      color: #0040c0;
+      border-bottom: 1px solid #c8c0b0;
+      padding-bottom: 3px;
+    }
+
+    .help-content p {
+      margin-bottom: 8px;
+    }
+
+    .help-content ol, .help-content ul {
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .help-content li {
+      margin-bottom: 4px;
+    }
+
+    .help-content kbd {
+      background: #ece9d8;
+      border: 1px solid #808080;
+      border-radius: 2px;
+      padding: 0 4px;
+      font-family: Tahoma, sans-serif;
+      font-size: 10px;
+    }
+
+    .help-footer {
+      background: #ece9d8;
+      border-top: 1px solid #aca899;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
     /* ── Mobile / touch ── */
     @media (max-width: 768px) {
       .xp-window {
@@ -699,7 +825,8 @@
       <span class="menu-item">View</span>
       <span class="menu-item" id="helpMenu">Help
         <div class="dropdown">
-          <div class="dropdown-item" id="aboutMenuItem">About Ezhuthupetti</div>
+          <div class="dropdown-item" id="helpMenuItem">Help Topics</div>
+          <div class="dropdown-item" id="aboutMenuItem">About</div>
         </div>
       </span>
     </div>
@@ -723,6 +850,28 @@
         </div>
         <div class="about-footer">
           <button class="xp-btn" id="aboutOk">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help dialog -->
+    <div class="help-overlay" id="helpOverlay">
+      <div class="help-dialog">
+        <div class="help-titlebar">
+          <span>❓ Help Topics</span>
+          <button class="ctrl-btn close" id="helpClose" title="Close">&#10005;</button>
+        </div>
+        <div class="help-body">
+          <div class="help-sidebar">
+            <div class="help-topic active" data-topic="overview">Overview</div>
+            <div class="help-topic" data-topic="transfer">Transfer Text</div>
+            <div class="help-topic" data-topic="saving">Saving Notes</div>
+            <div class="help-topic" data-topic="tips">Tips</div>
+          </div>
+          <div class="help-content" id="helpContent"></div>
+        </div>
+        <div class="help-footer">
+          <button class="xp-btn" id="helpOk">Close</button>
         </div>
       </div>
     </div>
@@ -986,6 +1135,73 @@
     minBtn.addEventListener('click', doMinimize)
     taskbarBtn.addEventListener('click', doRestoreFromMinimize)
     maxBtn.addEventListener('click', () => isMaximized ? doRestoreFromMax() : doMaximize())
+
+    // ── Help dialog ─────────────────────────────────────────────────────────
+    const HELP_TOPICS = {
+      overview: `
+        <h3>What is this app?</h3>
+        <p>This is a cloud-synced notepad styled like Windows XP. Notes you save here are stored online
+        and can be read from <strong>any device or browser</strong> that opens this page.</p>
+        <p>Its main purpose is to act as a quick clipboard between your devices — type something on one machine,
+        read or copy it on another.</p>
+      `,
+      transfer: `
+        <h3>Transferring Text Across Devices</h3>
+        <ol>
+          <li>Open this page on <strong>Device A</strong> (e.g. your PC).</li>
+          <li>Type or paste the text you want to transfer into the notepad area.</li>
+          <li>Click <strong>Save</strong> (or press <kbd>Ctrl</kbd>+<kbd>Enter</kbd>).</li>
+          <li>Open the same URL on <strong>Device B</strong> (e.g. your phone or another PC).</li>
+          <li>Your note appears in the <em>Saved Notes</em> list automatically.</li>
+          <li>Press <strong>Copy</strong> next to the note to copy it to that device's clipboard.</li>
+        </ol>
+        <p>No login needed — notes are shared globally via the cloud.</p>
+      `,
+      saving: `
+        <h3>Saving &amp; Managing Notes</h3>
+        <ul>
+          <li>Type in the top text area and click <strong>Save</strong> or press <kbd>Ctrl</kbd>+<kbd>Enter</kbd>.</li>
+          <li>Notes are saved to the cloud instantly.</li>
+          <li>The list holds up to <strong>30 notes</strong>. The oldest is removed when the limit is reached.</li>
+          <li>Use the <strong>Copy</strong> button on any saved note to copy its text to your clipboard.</li>
+        </ul>
+      `,
+      tips: `
+        <h3>Tips &amp; Shortcuts</h3>
+        <ul>
+          <li><kbd>Ctrl</kbd>+<kbd>Enter</kbd> — Save note quickly without reaching for the mouse.</li>
+          <li>Keep notes short for fastest cross-device transfer — paste URLs, codes, or snippets.</li>
+          <li>Notes are visible to anyone with this page URL, so avoid sensitive data.</li>
+          <li>The clock in the taskbar updates every 10 seconds.</li>
+          <li>Drag the title bar to reposition the window; drag the edges to resize.</li>
+          <li>Double-click the title bar to maximise / restore.</li>
+        </ul>
+      `
+    }
+
+    const helpOverlay = document.getElementById('helpOverlay')
+    const helpContent = document.getElementById('helpContent')
+
+    function showHelpTopic(key) {
+      helpContent.innerHTML = HELP_TOPICS[key] || ''
+      helpOverlay.querySelectorAll('.help-topic').forEach(t => {
+        t.classList.toggle('active', t.dataset.topic === key)
+      })
+    }
+
+    helpOverlay.querySelectorAll('.help-topic').forEach(t => {
+      t.addEventListener('click', () => showHelpTopic(t.dataset.topic))
+    })
+
+    document.getElementById('helpMenuItem').addEventListener('click', () => {
+      showHelpTopic('overview')
+      helpOverlay.classList.add('visible')
+    })
+    document.getElementById('helpOk').addEventListener('click', () => helpOverlay.classList.remove('visible'))
+    document.getElementById('helpClose').addEventListener('click', () => helpOverlay.classList.remove('visible'))
+    helpOverlay.addEventListener('click', e => {
+      if (e.target === helpOverlay) helpOverlay.classList.remove('visible')
+    })
 
     // ── About dialog ────────────────────────────────────────────────────────
     const aboutOverlay = document.getElementById('aboutOverlay')

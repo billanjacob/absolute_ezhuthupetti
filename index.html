@@ -75,7 +75,10 @@
       flex-shrink: 0;
       cursor: move;
     }
-    .title-bar .ctrl-btn { cursor: pointer; }
+
+    .title-bar .ctrl-btn {
+      cursor: pointer;
+    }
 
     .xp-window.maximized .title-bar {
       border-radius: 0;
@@ -113,12 +116,26 @@
     }
 
     .ctrl-btn.min,
-    .ctrl-btn.max { background: linear-gradient(to bottom, #5ba0e8, #3a80c8); }
-    .ctrl-btn.close { background: linear-gradient(to bottom, #e05050, #b82020); }
+    .ctrl-btn.max {
+      background: linear-gradient(to bottom, #5ba0e8, #3a80c8);
+    }
+
+    .ctrl-btn.close {
+      background: linear-gradient(to bottom, #e05050, #b82020);
+    }
+
     .ctrl-btn:hover.min,
-    .ctrl-btn:hover.max { background: linear-gradient(to bottom, #7ab8f8, #5a98e0); }
-    .ctrl-btn:hover.close { background: linear-gradient(to bottom, #f06060, #d03030); }
-    .ctrl-btn:active { filter: brightness(0.85); }
+    .ctrl-btn:hover.max {
+      background: linear-gradient(to bottom, #7ab8f8, #5a98e0);
+    }
+
+    .ctrl-btn:hover.close {
+      background: linear-gradient(to bottom, #f06060, #d03030);
+    }
+
+    .ctrl-btn:active {
+      filter: brightness(0.85);
+    }
 
     /* ── Menu bar ── */
     .menubar {
@@ -137,7 +154,10 @@
       font-family: Tahoma, sans-serif;
     }
 
-    .menu-item:hover { background: #316ac5; color: #fff; }
+    .menu-item:hover {
+      background: #316ac5;
+      color: #fff;
+    }
 
     /* ── Main Notepad area ── */
     .notepad-area {
@@ -178,7 +198,10 @@
       flex-shrink: 0;
     }
 
-    .notepad-toolbar span { font-size: 11px; color: #555; }
+    .notepad-toolbar span {
+      font-size: 11px;
+      color: #555;
+    }
 
     .xp-btn {
       background: linear-gradient(to bottom, #f4f0e4, #ddd9cc);
@@ -232,7 +255,9 @@
       padding: 5px 8px;
     }
 
-    .note-card:last-child { border-bottom: none; }
+    .note-card:last-child {
+      border-bottom: none;
+    }
 
     .note-meta {
       display: flex;
@@ -241,9 +266,16 @@
       margin-bottom: 2px;
     }
 
-    .note-time { font-size: 10px; color: #808080; font-family: Tahoma, sans-serif; }
+    .note-time {
+      font-size: 10px;
+      color: #808080;
+      font-family: Tahoma, sans-serif;
+    }
 
-    .note-actions { display: flex; gap: 2px; }
+    .note-actions {
+      display: flex;
+      gap: 2px;
+    }
 
     .icon-btn {
       background: linear-gradient(to bottom, #f4f0e4, #ddd9cc);
@@ -261,7 +293,9 @@
       outline-color: #316ac5;
     }
 
-    .icon-btn:active { border-color: #808080 #fff #fff #808080; }
+    .icon-btn:active {
+      border-color: #808080 #fff #fff #808080;
+    }
 
     .note-content {
       font-family: 'Lucida Console', 'Courier New', monospace;
@@ -320,13 +354,20 @@
       min-height: 18px;
     }
 
-    .statusbar-panel.main { flex: 1; }
-    .statusbar-panel.error { color: #cc0000; }
+    .statusbar-panel.main {
+      flex: 1;
+    }
+
+    .statusbar-panel.error {
+      color: #cc0000;
+    }
 
     /* ── Taskbar ── */
     .xp-taskbar {
       position: fixed;
-      bottom: 0; left: 0; right: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
       height: 40px;
       background: linear-gradient(to bottom, #2a68c4, #1a58b4 50%, #0d4aa0);
       border-top: 1px solid #5080d0;
@@ -392,7 +433,9 @@
     }
 
     /* ── Dropdown menu ── */
-    .menu-item { position: relative; }
+    .menu-item {
+      position: relative;
+    }
 
     .dropdown {
       display: none;
@@ -401,14 +444,16 @@
       left: 0;
       background: #ece9d8;
       border: 1px solid #aca899;
-      box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+      box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
       z-index: 999;
       min-width: 130px;
       padding: 2px 0;
     }
 
     .menu-item:hover .dropdown,
-    .menu-item.open .dropdown { display: block; }
+    .menu-item.open .dropdown {
+      display: block;
+    }
 
     .dropdown-item {
       padding: 4px 20px 4px 24px;
@@ -419,25 +464,30 @@
       color: #000;
     }
 
-    .dropdown-item:hover { background: #316ac5; color: #fff; }
+    .dropdown-item:hover {
+      background: #316ac5;
+      color: #fff;
+    }
 
     /* ── About dialog ── */
     .about-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.3);
+      background: rgba(0, 0, 0, 0.3);
       z-index: 2000;
       align-items: center;
       justify-content: center;
     }
 
-    .about-overlay.visible { display: flex; }
+    .about-overlay.visible {
+      display: flex;
+    }
 
     .about-dialog {
       border: 3px solid #0040c0;
       border-radius: 6px 6px 3px 3px;
-      box-shadow: 4px 4px 16px rgba(0,0,0,0.6);
+      box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.6);
       width: 340px;
       display: flex;
       flex-direction: column;
@@ -457,7 +507,7 @@
       color: #fff;
       font-weight: bold;
       font-size: 12px;
-      text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
     }
 
     .about-body {
@@ -469,7 +519,9 @@
       gap: 10px;
     }
 
-    .about-icon { font-size: 36px; }
+    .about-icon {
+      font-size: 36px;
+    }
 
     .about-name {
       font-size: 14px;
@@ -491,6 +543,129 @@
       display: flex;
       justify-content: center;
     }
+
+    /* ── Mobile / touch ── */
+    @media (max-width: 768px) {
+      .xp-window {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: calc(100% - 40px) !important;
+        border-radius: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+
+      .resize-handle {
+        display: none !important;
+      }
+
+      .title-bar {
+        cursor: default;
+        border-radius: 0;
+      }
+
+      .ctrl-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+      }
+
+      .menu-item {
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+
+      #noteInput {
+        font-size: 16px;
+        min-height: 110px;
+        padding: 10px;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      .notepad-toolbar {
+        padding: 6px 8px;
+      }
+
+      .notepad-toolbar span {
+        font-size: 13px;
+      }
+
+      .xp-btn {
+        padding: 7px 18px;
+        font-size: 13px;
+        min-height: 32px;
+        min-width: 72px;
+      }
+
+      .notes-header {
+        padding: 5px 10px;
+        font-size: 12px;
+      }
+
+      .note-card {
+        padding: 10px;
+      }
+
+      .note-time {
+        font-size: 12px;
+      }
+
+      .icon-btn {
+        padding: 6px 14px;
+        font-size: 12px;
+        min-height: 30px;
+      }
+
+      .note-content {
+        font-size: 13px;
+      }
+
+      .note-edit-area {
+        font-size: 13px;
+        min-height: 80px;
+      }
+
+      .statusbar {
+        padding: 3px 6px;
+      }
+
+      .statusbar-panel {
+        font-size: 11px;
+        padding: 2px 8px;
+      }
+
+      .taskbar-window {
+        flex: 1;
+        max-width: 55vw;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-size: 11px;
+        padding: 0 6px;
+      }
+
+      .taskbar-clock {
+        font-size: 11px;
+        padding: 2px 6px;
+        min-width: 48px;
+      }
+
+      .dropdown {
+        position: fixed;
+        top: auto;
+        left: 0;
+        right: 0;
+        width: 100%;
+        min-width: 100%;
+        z-index: 9999;
+      }
+
+      .about-dialog {
+        width: calc(100vw - 24px);
+      }
+    }
   </style>
 </head>
 
@@ -499,8 +674,8 @@
   <div class="xp-window" id="xpWindow">
 
     <!-- Resize handles -->
-    <div class="resize-handle resize-e"  data-dir="e"></div>
-    <div class="resize-handle resize-s"  data-dir="s"></div>
+    <div class="resize-handle resize-e" data-dir="e"></div>
+    <div class="resize-handle resize-s" data-dir="s"></div>
     <div class="resize-handle resize-se" data-dir="se"></div>
 
     <!-- Title bar -->
@@ -543,7 +718,7 @@
             A Windows XP–style notepad app<br>
             with cloud-synced notes via Supabase.<br><br>
             <strong>Version 1.0</strong><br>
-            &copy; 2025 Billan Jacob John
+            &copy; 2027 Billan Jacob John
           </div>
         </div>
         <div class="about-footer">
@@ -584,36 +759,60 @@
   </div>
 
   <script>
-    const win        = document.getElementById('xpWindow')
-    const minBtn     = document.getElementById('minBtn')
-    const maxBtn     = document.getElementById('maxBtn')
+    const win = document.getElementById('xpWindow')
+    const minBtn = document.getElementById('minBtn')
+    const maxBtn = document.getElementById('maxBtn')
     const taskbarBtn = document.getElementById('taskbarBtn')
-    const titleBar   = win.querySelector('.title-bar')
-    const LS_SIZE    = 'ezhuthupetti_winsize'
-    const LS_POS     = 'ezhuthupetti_winpos'
-    const ANIM_MS    = 160
+    const titleBar = win.querySelector('.title-bar')
+    const LS_SIZE = 'ezhuthupetti_winsize'
+    const LS_POS = 'ezhuthupetti_winpos'
+    const ANIM_MS = 160
 
     // ── Size & position (window is always position:fixed) ───────────────────
     const DEFAULT_W = 860, DEFAULT_H = 580
     const savedSize = JSON.parse(localStorage.getItem(LS_SIZE) || 'null')
-    const savedPos  = JSON.parse(localStorage.getItem(LS_POS)  || 'null')
+    const savedPos = JSON.parse(localStorage.getItem(LS_POS) || 'null')
 
     let winW = savedSize ? savedSize.w : DEFAULT_W
     let winH = savedSize ? savedSize.h : DEFAULT_H
-    let winX = savedPos  ? savedPos.x  : Math.round((window.innerWidth  - winW) / 2)
-    let winY = savedPos  ? savedPos.y  : 20
+    let winX = savedPos ? savedPos.x : Math.round((window.innerWidth - winW) / 2)
+    let winY = savedPos ? savedPos.y : 20
+
+    const isMobile = () => window.innerWidth <= 768
 
     win.style.position = 'fixed'
-    win.style.margin   = '0'
-    win.style.left     = winX + 'px'
-    win.style.top      = winY + 'px'
-    win.style.width    = winW + 'px'
-    win.style.height   = winH + 'px'
+    win.style.margin = '0'
+    win.style.left = winX + 'px'
+    win.style.top = winY + 'px'
+    win.style.width = winW + 'px'
+    win.style.height = winH + 'px'
+
+    if (isMobile()) {
+      win.style.left = '0'
+      win.style.top = '0'
+      win.style.width = '100vw'
+      win.style.height = 'calc(100vh - 40px)'
+      win.style.borderRadius = '0'
+      isMaximized = true
+      win.classList.add('maximized')
+      maxBtn.innerHTML = '&#10697;'
+      maxBtn.title = 'Restore'
+      win.querySelectorAll('.resize-handle').forEach(h => h.style.display = 'none')
+    }
+
+    window.addEventListener('resize', () => {
+      if (isMobile()) {
+        win.style.left = '0'
+        win.style.top = '0'
+        win.style.width = '100vw'
+        win.style.height = 'calc(100vh - 40px)'
+      }
+    })
 
     function applySize(w, h) { win.style.width = w + 'px'; win.style.height = h + 'px' }
-    function applyPos(x, y)  { win.style.left  = x + 'px'; win.style.top   = y + 'px' }
-    function saveSize() { localStorage.setItem(LS_SIZE, JSON.stringify({ w: win.offsetWidth,  h: win.offsetHeight })) }
-    function savePos()  { localStorage.setItem(LS_POS,  JSON.stringify({ x: winX, y: winY })) }
+    function applyPos(x, y) { win.style.left = x + 'px'; win.style.top = y + 'px' }
+    function saveSize() { localStorage.setItem(LS_SIZE, JSON.stringify({ w: win.offsetWidth, h: win.offsetHeight })) }
+    function savePos() { localStorage.setItem(LS_POS, JSON.stringify({ x: winX, y: winY })) }
 
     // ── State ───────────────────────────────────────────────────────────────
     let isMaximized = false, isMinimized = false, isAnimating = false
@@ -624,9 +823,9 @@
     let moving = false, moveOffX, moveOffY
 
     titleBar.addEventListener('mousedown', e => {
-      if (e.target.closest('.ctrl-btn') || isMaximized || isAnimating) return
+      if (e.target.closest('.ctrl-btn') || isMaximized || isAnimating || isMobile()) return
       e.preventDefault()
-      moving   = true
+      moving = true
       moveOffX = e.clientX - win.getBoundingClientRect().left
       moveOffY = e.clientY - win.getBoundingClientRect().top
       document.body.style.userSelect = 'none'
@@ -636,7 +835,7 @@
     let resizing = null
     win.querySelectorAll('.resize-handle').forEach(h => {
       h.addEventListener('mousedown', e => {
-        if (isMaximized || isAnimating) return
+        if (isMaximized || isAnimating || isMobile()) return
         e.preventDefault()
         resizing = { dir: h.dataset.dir, x0: e.clientX, y0: e.clientY, w0: win.offsetWidth, h0: win.offsetHeight }
         document.body.style.userSelect = 'none'
@@ -645,19 +844,19 @@
 
     document.addEventListener('mousemove', e => {
       if (moving) {
-        winX = Math.min(window.innerWidth  - 80, Math.max(80 - win.offsetWidth,  e.clientX - moveOffX))
-        winY = Math.min(window.innerHeight - 50, Math.max(0,                     e.clientY - moveOffY))
+        winX = Math.min(window.innerWidth - 80, Math.max(80 - win.offsetWidth, e.clientX - moveOffX))
+        winY = Math.min(window.innerHeight - 50, Math.max(0, e.clientY - moveOffY))
         applyPos(winX, winY)
       }
       if (resizing) {
-        if (resizing.dir.includes('e')) win.style.width  = Math.max(400, resizing.w0 + e.clientX - resizing.x0) + 'px'
+        if (resizing.dir.includes('e')) win.style.width = Math.max(400, resizing.w0 + e.clientX - resizing.x0) + 'px'
         if (resizing.dir.includes('s')) win.style.height = Math.max(280, resizing.h0 + e.clientY - resizing.y0) + 'px'
       }
     })
 
     document.addEventListener('mouseup', () => {
-      if (moving)   { moving   = false; savePos() }
-      if (resizing) { resizing = null;  saveSize() }
+      if (moving) { moving = false; savePos() }
+      if (resizing) { resizing = null; saveSize() }
       document.body.style.userSelect = ''
     })
 
@@ -669,21 +868,21 @@
 
       const tr = taskbarBtn.getBoundingClientRect()
       const wr = win.getBoundingClientRect()
-      const tx = tr.left + tr.width  / 2 - (wr.left + wr.width  / 2)
-      const ty = tr.top  + tr.height / 2 - (wr.top  + wr.height / 2)
-      const sx = Math.max(0.04, tr.width  / wr.width)
+      const tx = tr.left + tr.width / 2 - (wr.left + wr.width / 2)
+      const ty = tr.top + tr.height / 2 - (wr.top + wr.height / 2)
+      const sx = Math.max(0.04, tr.width / wr.width)
       const sy = Math.max(0.04, tr.height / wr.height)
 
-      win.style.transition      = `transform ${ANIM_MS}ms ease-in, opacity ${ANIM_MS}ms ease-in`
+      win.style.transition = `transform ${ANIM_MS}ms ease-in, opacity ${ANIM_MS}ms ease-in`
       win.style.transformOrigin = '50% 50%'
-      win.style.transform       = `translate(${tx}px,${ty}px) scale(${sx},${sy})`
-      win.style.opacity         = '0'
+      win.style.transform = `translate(${tx}px,${ty}px) scale(${sx},${sy})`
+      win.style.opacity = '0'
 
       setTimeout(() => {
-        win.style.display    = 'none'
+        win.style.display = 'none'
         win.style.transition = 'none'
-        win.style.transform  = ''
-        win.style.opacity    = ''
+        win.style.transform = ''
+        win.style.opacity = ''
         taskbarBtn.classList.add('inactive')
         isMinimized = true
         isAnimating = false
@@ -700,20 +899,20 @@
 
       const wr = win.getBoundingClientRect()
       const tr = taskbarBtn.getBoundingClientRect()
-      const tx = tr.left + tr.width  / 2 - (wr.left + wr.width  / 2)
-      const ty = tr.top  + tr.height / 2 - (wr.top  + wr.height / 2)
-      const sx = Math.max(0.04, tr.width  / wr.width)
+      const tx = tr.left + tr.width / 2 - (wr.left + wr.width / 2)
+      const ty = tr.top + tr.height / 2 - (wr.top + wr.height / 2)
+      const sx = Math.max(0.04, tr.width / wr.width)
       const sy = Math.max(0.04, tr.height / wr.height)
 
-      win.style.transition      = 'none'
+      win.style.transition = 'none'
       win.style.transformOrigin = '50% 50%'
-      win.style.transform       = `translate(${tx}px,${ty}px) scale(${sx},${sy})`
-      win.style.opacity         = '0'
+      win.style.transform = `translate(${tx}px,${ty}px) scale(${sx},${sy})`
+      win.style.opacity = '0'
       win.offsetHeight
 
       win.style.transition = `transform ${ANIM_MS}ms ease-out, opacity ${ANIM_MS}ms ease-out`
-      win.style.transform  = ''
-      win.style.opacity    = ''
+      win.style.transform = ''
+      win.style.opacity = ''
 
       setTimeout(() => {
         win.style.transition = ''
@@ -734,22 +933,22 @@
       if (isAnimating) return
       isAnimating = true
       preMaxW = win.offsetWidth; preMaxH = win.offsetHeight
-      preMaxX = winX;            preMaxY = winY
+      preMaxX = winX; preMaxY = winY
 
-      win.style.transition   = `top ${ANIM_MS}ms ease-out, left ${ANIM_MS}ms ease-out, width ${ANIM_MS}ms ease-out, height ${ANIM_MS}ms ease-out, border-radius ${ANIM_MS}ms`
-      win.style.top          = '0'
-      win.style.left         = '0'
-      win.style.width        = '100vw'
-      win.style.height       = 'calc(100vh - 40px)'
+      win.style.transition = `top ${ANIM_MS}ms ease-out, left ${ANIM_MS}ms ease-out, width ${ANIM_MS}ms ease-out, height ${ANIM_MS}ms ease-out, border-radius ${ANIM_MS}ms`
+      win.style.top = '0'
+      win.style.left = '0'
+      win.style.width = '100vw'
+      win.style.height = 'calc(100vh - 40px)'
       win.style.borderRadius = '0'
 
       setTimeout(() => {
         win.style.transition = ''
         win.querySelectorAll('.resize-handle').forEach(h => h.style.display = 'none')
         maxBtn.innerHTML = '&#10697;'
-        maxBtn.title     = 'Restore'
-        isMaximized      = true
-        isAnimating      = false
+        maxBtn.title = 'Restore'
+        isMaximized = true
+        isAnimating = false
       }, ANIM_MS + 20)
     }
 
@@ -759,11 +958,11 @@
       isAnimating = true
       winX = preMaxX; winY = preMaxY
 
-      win.style.transition   = `top ${ANIM_MS}ms ease-out, left ${ANIM_MS}ms ease-out, width ${ANIM_MS}ms ease-out, height ${ANIM_MS}ms ease-out, border-radius ${ANIM_MS}ms`
-      win.style.top          = winY + 'px'
-      win.style.left         = winX + 'px'
-      win.style.width        = preMaxW + 'px'
-      win.style.height       = preMaxH + 'px'
+      win.style.transition = `top ${ANIM_MS}ms ease-out, left ${ANIM_MS}ms ease-out, width ${ANIM_MS}ms ease-out, height ${ANIM_MS}ms ease-out, border-radius ${ANIM_MS}ms`
+      win.style.top = winY + 'px'
+      win.style.left = winX + 'px'
+      win.style.width = preMaxW + 'px'
+      win.style.height = preMaxH + 'px'
       win.style.borderRadius = '8px 8px 3px 3px'
 
       setTimeout(() => {
@@ -771,9 +970,9 @@
         applySize(preMaxW, preMaxH)
         win.querySelectorAll('.resize-handle').forEach(h => h.style.display = '')
         maxBtn.innerHTML = '&#9633;'
-        maxBtn.title     = 'Maximize'
-        isMaximized      = false
-        isAnimating      = false
+        maxBtn.title = 'Maximize'
+        isMaximized = false
+        isAnimating = false
       }, ANIM_MS + 20)
     }
 
@@ -812,12 +1011,12 @@
     setInterval(updateClock, 10000)
 
     // ── Ln / Col counter ────────────────────────────────────────────────────
-    const inputEl   = document.getElementById('noteInput')
+    const inputEl = document.getElementById('noteInput')
     const lineColEl = document.getElementById('lineCol')
-    inputEl.addEventListener('keyup',  updateLineCol)
-    inputEl.addEventListener('click',  updateLineCol)
+    inputEl.addEventListener('keyup', updateLineCol)
+    inputEl.addEventListener('click', updateLineCol)
     function updateLineCol() {
-      const text  = inputEl.value.substring(0, inputEl.selectionStart)
+      const text = inputEl.value.substring(0, inputEl.selectionStart)
       const lines = text.split('\n')
       lineColEl.textContent = `Ln ${lines.length}, Col ${lines[lines.length - 1].length + 1}`
     }
@@ -832,10 +1031,10 @@
     const supabase = createClient(SUPABASE_URL, SUPABASE_KEY)
 
     const noteInput = document.getElementById('noteInput')
-    const saveBtn   = document.getElementById('saveBtn')
+    const saveBtn = document.getElementById('saveBtn')
     const notesList = document.getElementById('notesList')
-    const emptyMsg  = document.getElementById('emptyMsg')
-    const status    = document.getElementById('status')
+    const emptyMsg = document.getElementById('emptyMsg')
+    const status = document.getElementById('status')
 
     function formatDate(iso) {
       return new Date(iso).toLocaleString(undefined, {
@@ -879,13 +1078,7 @@
         })
       })
 
-      const edit = document.createElement('button')
-      edit.className = 'icon-btn'
-      edit.textContent = 'Edit'
-      edit.addEventListener('click', () => startEdit(note, card, content))
-
       actions.appendChild(copy)
-      actions.appendChild(edit)
       meta.appendChild(time)
       meta.appendChild(actions)
       card.appendChild(meta)
@@ -893,45 +1086,6 @@
       return card
     }
 
-    function startEdit(note, card, contentEl) {
-      const textarea = document.createElement('textarea')
-      textarea.className = 'note-edit-area'
-      textarea.value = contentEl.textContent
-
-      const editActions = document.createElement('div')
-      editActions.className = 'note-edit-actions'
-
-      const cancelBtn = document.createElement('button')
-      cancelBtn.className = 'xp-btn'
-      cancelBtn.textContent = 'Cancel'
-      cancelBtn.addEventListener('click', () => {
-        card.replaceChild(contentEl, textarea)
-        editActions.remove()
-      })
-
-      const updateBtn = document.createElement('button')
-      updateBtn.className = 'xp-btn'
-      updateBtn.textContent = 'Update'
-      updateBtn.addEventListener('click', () =>
-        updateNote(note.id, textarea.value.trim(), contentEl, textarea, editActions))
-
-      editActions.appendChild(cancelBtn)
-      editActions.appendChild(updateBtn)
-      card.replaceChild(textarea, contentEl)
-      card.appendChild(editActions)
-      textarea.focus()
-    }
-
-    async function updateNote(id, newContent, contentEl, textarea, editActions) {
-      if (!newContent) return
-      setStatus('Saving…')
-      const { error } = await supabase.from('tbl_notes').update({ content: newContent }).eq('id', id)
-      if (error) { setStatus('Failed to update.', true); return }
-      contentEl.textContent = newContent
-      textarea.parentElement.replaceChild(contentEl, textarea)
-      editActions.remove()
-      setStatus('')
-    }
 
     async function loadNotes() {
       setStatus('Loading…')

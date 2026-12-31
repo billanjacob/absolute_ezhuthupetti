@@ -1105,9 +1105,27 @@
 
     const MAX_NOTES = 30
 
+    const BLOCKED_WORDS = [
+      // Add or remove words here
+      'fuck', 'myre', 'punda', 'kunna',
+      'myr',
+    ]
+
+    function containsBlockedWord(text) {
+      const lower = text.toLowerCase()
+      return BLOCKED_WORDS.find(w => lower.includes(w.toLowerCase()))
+    }
+
     async function saveNote() {
       const content = noteInput.value.trim()
       if (!content) return
+
+      const hit = containsBlockedWord(content)
+      if (hit) {
+        setStatus(`Note contains a blocked word and cannot be saved.`, true)
+        return
+      }
+
       saveBtn.disabled = true
       setStatus('Saving…')
 

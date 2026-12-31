@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Absolute Ezhuthupetti - Notepad</title>
+  <title>Absolute Ezhuthupetti</title>
   <style>
     *,
     *::before,
@@ -17,7 +17,11 @@
     body {
       font-family: Tahoma, 'MS Sans Serif', Arial, sans-serif;
       font-size: 11px;
-      background-color: #3a6ea5;
+      background-image: url('download.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
       min-height: 100vh;
       overflow: hidden;
     }
@@ -516,16 +520,29 @@
       border-top: 1px solid #5080d0;
       display: flex;
       align-items: center;
-      padding: 0 4px;
+      padding: 0 4px 0 0;
       gap: 4px;
       z-index: 1000;
     }
 
     .start-btn {
-      height: 32px;
-      background: linear-gradient(to bottom, #5cc830, #3aaa18 50%, #2e8e10);
-      border: 1px solid #1a6010;
-      border-radius: 14px;
+      height: 100%;
+      margin: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.35) 0%,
+        rgba(255,255,255,0.08) 45%,
+        #1a5808 46%,
+        #2e8010 100%
+      ),
+      linear-gradient(to bottom, #3a9020, #1a5808);
+      border: 1px solid #0a2e04;
+      border-top-color: #5ab830;
+      border-radius: 0 10px 10px 0;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.4),
+        inset 0 -1px 0 rgba(0,0,0,0.3),
+        2px 2px 4px rgba(0,0,0,0.5);
       padding: 0 14px 0 8px;
       color: #fff;
       font-family: Tahoma, sans-serif;
@@ -560,6 +577,416 @@
     .taskbar-window.inactive {
       background: linear-gradient(to bottom, #2a60b0, #1040a0);
       opacity: 0.7;
+    }
+
+    /* ── Shutdown black screen ── */
+    #shutdownOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 99999;
+    }
+
+    /* ── Login / Welcome screen ── */
+    #loginScreen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99998;
+      flex-direction: column;
+      align-items: center;
+      background: linear-gradient(to bottom, #1e3f8a 0%, #0a2460 55%, #000820 100%);
+      font-family: Tahoma, 'MS Sans Serif', sans-serif;
+      color: #fff;
+    }
+
+    #loginScreen.visible {
+      display: flex;
+    }
+
+    .ls-top {
+      width: 100%;
+      background: linear-gradient(to right, #122870, #2a60c0 40%, #2a60c0 60%, #122870);
+      border-bottom: 2px solid #4a80e0;
+      padding: 18px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ls-brand {
+      font-size: 26px;
+      font-weight: bold;
+      font-style: italic;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+    }
+
+    .ls-os {
+      font-size: 11px;
+      color: rgba(255,255,255,0.65);
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    .ls-rule {
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(to right, transparent, #90b8ff 30%, #90b8ff 70%, transparent);
+      opacity: 0.5;
+    }
+
+    .ls-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .ls-prompt {
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+    }
+
+    .ls-user {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 36px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+      user-select: none;
+    }
+
+    .ls-user:hover {
+      background: rgba(255,255,255,0.14);
+    }
+
+    .ls-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #4080d0, #1a50a0);
+      border: 2px solid rgba(255,255,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+    }
+
+    .ls-name {
+      font-size: 14px;
+      font-weight: bold;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+    }
+
+    .ls-hint {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .ls-bottom {
+      width: 100%;
+      background: linear-gradient(to right, #122870, #2a60c0 40%, #2a60c0 60%, #122870);
+      border-top: 2px solid #4a80e0;
+      padding: 12px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .ls-info {
+      font-size: 10px;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ── Shutdown / Restart screen ── */
+    #sysScreen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99996;
+      background: #040c20;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      font-family: Tahoma, 'MS Sans Serif', sans-serif;
+    }
+
+    .sys-logo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .sys-flag rect { rx: 1px; }
+
+    .sys-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .sys-ms {
+      font-size: 13px;
+      color: #ccc;
+      font-weight: normal;
+      letter-spacing: 0.5px;
+    }
+
+    .sys-xp {
+      font-size: 32px;
+      color: #fff;
+      font-weight: bold;
+      letter-spacing: -0.5px;
+    }
+
+    .sys-xp em {
+      font-style: italic;
+      color: #f0a830;
+    }
+
+    .sys-msg {
+      color: #ccc;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+    }
+
+    /* ── Boot screen ── */
+    #bootScreen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99996;
+      background: #000;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 100px 0 80px;
+      font-family: Tahoma, 'MS Sans Serif', sans-serif;
+    }
+
+    .boot-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .boot-flag-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .boot-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .boot-ms {
+      font-size: 11px;
+      color: #aaa;
+      font-weight: normal;
+      letter-spacing: 0.5px;
+    }
+
+    .boot-xp {
+      font-size: 28px;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .boot-xp em {
+      font-style: italic;
+      color: #f0a830;
+    }
+
+    .boot-edition {
+      font-size: 11px;
+      color: #aaa;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-top: 1px solid #444;
+      padding-top: 4px;
+      margin-top: 2px;
+    }
+
+    .boot-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .boot-track {
+      width: 148px;
+      height: 11px;
+      background: #111;
+      border: 1px solid #333;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .boot-runner {
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+      display: flex;
+      gap: 3px;
+      animation: boot-march 1.3s linear infinite;
+    }
+
+    .boot-block {
+      width: 18px;
+      flex-shrink: 0;
+      background: linear-gradient(to bottom, #5ad0f0, #1898c8);
+    }
+
+    @keyframes boot-march {
+      from { transform: translateX(-84px); }
+      to   { transform: translateX(0px); }
+    }
+
+    /* ── Sleep overlay ── */
+    #sleepOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 99990;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.6s;
+    }
+
+    /* ── Turn Off Computer dialog ── */
+    .turnoff-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      z-index: 3000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .turnoff-overlay.visible { display: flex; }
+
+    .turnoff-dialog {
+      border: 3px solid #0040c0;
+      border-radius: 8px 8px 3px 3px;
+      box-shadow: 4px 4px 20px rgba(0,0,0,0.6);
+      width: 380px;
+      font-family: Tahoma, sans-serif;
+      overflow: hidden;
+    }
+
+    .turnoff-titlebar {
+      background: linear-gradient(to bottom, #2a7de0, #0d4ec8);
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .turnoff-titlebar span {
+      color: #fff;
+      font-weight: bold;
+      font-size: 12px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    }
+
+    .turnoff-body {
+      background: linear-gradient(to bottom, #1a3fa0, #0a2878);
+      padding: 24px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .turnoff-label {
+      color: #fff;
+      font-size: 12px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+    }
+
+    .turnoff-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .to-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .to-btn-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(to bottom, #4a90e0, #1a5ab8);
+      border: 3px solid rgba(255,255,255,0.4);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      transition: filter 0.1s, transform 0.1s;
+    }
+
+    .to-btn:hover .to-btn-icon {
+      filter: brightness(1.25);
+      transform: scale(1.07);
+    }
+
+    .to-btn:active .to-btn-icon {
+      filter: brightness(0.85);
+      transform: scale(0.96);
+    }
+
+    .to-btn-label {
+      color: #fff;
+      font-size: 11px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+    }
+
+    .turnoff-cancel {
+      background: linear-gradient(to bottom, #4878d0, #2858b0);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 3px;
+      color: #fff;
+      font-family: Tahoma, sans-serif;
+      font-size: 11px;
+      padding: 4px 20px;
+      cursor: pointer;
+    }
+
+    .turnoff-cancel:hover { filter: brightness(1.15); }
+
+    /* ── Start menu footer two-button layout ── */
+    .start-menu-footer {
+      background: linear-gradient(to bottom, #1a50b0, #0d40a0);
+      border-top: 1px solid #0a3080;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
     }
 
     .taskbar-clock {
@@ -610,6 +1037,76 @@
     .dropdown-item:hover {
       background: #316ac5;
       color: #fff;
+    }
+
+    /* ── Unsaved warning dialog ── */
+    .warn-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: 3000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .warn-overlay.visible {
+      display: flex;
+    }
+
+    .warn-dialog {
+      border: 3px solid #0040c0;
+      border-radius: 6px 6px 3px 3px;
+      box-shadow: 4px 4px 16px rgba(0, 0, 0, 0.6);
+      width: 360px;
+      display: flex;
+      flex-direction: column;
+      font-family: Tahoma, sans-serif;
+    }
+
+    .warn-titlebar {
+      background: linear-gradient(to bottom, #2a7de0 0%, #0d4ec8 100%);
+      padding: 4px 6px;
+      border-radius: 4px 4px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .warn-titlebar span {
+      color: #fff;
+      font-weight: bold;
+      font-size: 12px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+    }
+
+    .warn-body {
+      background: #ece9d8;
+      padding: 18px 20px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .warn-icon {
+      font-size: 32px;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .warn-msg {
+      font-size: 11px;
+      color: #000;
+      line-height: 1.6;
+    }
+
+    .warn-footer {
+      background: #ece9d8;
+      border-top: 1px solid #aca899;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
     }
 
     /* ── About dialog ── */
@@ -951,7 +1448,7 @@
     <div class="title-bar">
       <div class="title-text">
         <span>📋</span>
-        Absolute Ezhuthupetti - Notepad
+        Absolute Ezhuthupetti
       </div>
       <div class="title-controls">
         <button class="ctrl-btn min" id="minBtn" title="Minimize">&#8211;</button>
@@ -972,6 +1469,27 @@
           <div class="dropdown-item" id="aboutMenuItem">About</div>
         </div>
       </span>
+    </div>
+
+    <!-- Unsaved-changes warning dialog -->
+    <div class="warn-overlay" id="warnOverlay">
+      <div class="warn-dialog">
+        <div class="warn-titlebar">
+          <span>Absolute Ezhuthupetti</span>
+          <button class="ctrl-btn close" id="warnCancel" title="Cancel">&#10005;</button>
+        </div>
+        <div class="warn-body">
+          <div class="warn-icon">⚠️</div>
+          <div class="warn-msg">
+            The text in the notepad has not been saved.<br><br>
+            Do you want to close without saving?
+          </div>
+        </div>
+        <div class="warn-footer">
+          <button class="xp-btn" id="warnClose">Don't Save</button>
+          <button class="xp-btn" id="warnStay">Cancel</button>
+        </div>
+      </div>
     </div>
 
     <!-- About dialog -->
@@ -1082,14 +1600,134 @@
       </div>
     </div>
     <div class="start-menu-footer">
+      <button class="start-footer-btn" id="smLogOff">👤 Log Off</button>
       <button class="start-footer-btn" id="smShutdown">🔴 Turn Off Computer</button>
+    </div>
+  </div>
+
+  <!-- Turn Off Computer dialog -->
+  <div class="turnoff-overlay" id="turnoffOverlay">
+    <div class="turnoff-dialog">
+      <div class="turnoff-titlebar">
+        <span>Turn off computer</span>
+        <button class="ctrl-btn close" id="turnoffClose">&#10005;</button>
+      </div>
+      <div class="turnoff-body">
+        <div class="turnoff-label">What do you want the computer to do?</div>
+        <div class="turnoff-btns">
+          <button class="to-btn" id="btnSleep">
+            <div class="to-btn-icon">
+              <!-- Crescent moon — Stand By -->
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 6a12 12 0 1 0 0 20 9 9 0 0 1 0-20z" fill="#f5d060" stroke="#c8a820" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div class="to-btn-label">Stand By</div>
+          </button>
+          <button class="to-btn" id="btnTurnOff">
+            <div class="to-btn-icon">
+              <!-- Power button — Turn Off -->
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="16" y1="4" x2="16" y2="16" stroke="#f04040" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M10 8.5A10 10 0 1 0 22 8.5" stroke="#f04040" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+            <div class="to-btn-label">Turn Off</div>
+          </button>
+          <button class="to-btn" id="btnRestart">
+            <div class="to-btn-icon">
+              <!-- Circular arrow — Restart -->
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 6a10 10 0 1 1-7.07 2.93" stroke="#60d060" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                <polygon points="6,4 6,12 14,8" fill="#60d060"/>
+              </svg>
+            </div>
+            <div class="to-btn-label">Restart</div>
+          </button>
+        </div>
+        <button class="turnoff-cancel" id="btnTurnoffCancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shutting down / Restarting screen -->
+  <div id="sysScreen">
+    <div class="sys-logo">
+      <svg class="sys-flag" width="52" height="52" viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1"  y="1"  width="22" height="22" rx="2" fill="#e63020"/>
+        <rect x="29" y="1"  width="22" height="22" rx="2" fill="#78b830"/>
+        <rect x="1"  y="29" width="22" height="22" rx="2" fill="#1060c8"/>
+        <rect x="29" y="29" width="22" height="22" rx="2" fill="#f8c820"/>
+      </svg>
+      <div class="sys-wordmark">
+        <span class="sys-ms">Microsoft</span>
+        <span class="sys-xp">Windows <em>XP</em></span>
+      </div>
+    </div>
+    <div class="sys-msg" id="sysMsg">Windows is shutting down...</div>
+  </div>
+
+  <!-- Boot / Startup screen -->
+  <div id="bootScreen">
+    <div class="boot-logo">
+      <div class="boot-flag-row">
+        <svg width="44" height="44" viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1"  y="1"  width="22" height="22" rx="2" fill="#e63020"/>
+          <rect x="29" y="1"  width="22" height="22" rx="2" fill="#78b830"/>
+          <rect x="1"  y="29" width="22" height="22" rx="2" fill="#1060c8"/>
+          <rect x="29" y="29" width="22" height="22" rx="2" fill="#f8c820"/>
+        </svg>
+        <div class="boot-wordmark">
+          <span class="boot-ms">Microsoft</span>
+          <span class="boot-xp">Windows <em>XP</em></span>
+          <span class="boot-edition">Professional</span>
+        </div>
+      </div>
+    </div>
+    <div class="boot-bar-wrap">
+      <div class="boot-track">
+        <div class="boot-runner">
+          <div class="boot-block"></div>
+          <div class="boot-block"></div>
+          <div class="boot-block"></div>
+          <div class="boot-block"></div>
+          <div class="boot-block"></div>
+          <div class="boot-block"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sleep overlay (click to wake) -->
+  <div id="sleepOverlay"></div>
+
+  <!-- Shutdown black screen -->
+  <div id="shutdownOverlay"></div>
+
+  <!-- Login / Welcome screen -->
+  <div id="loginScreen">
+    <div class="ls-top">
+      <div class="ls-brand">🏠 Absolute Ezhuthupetti</div>
+      <div class="ls-os">Windows XP Professional<br>Version 2002</div>
+    </div>
+    <div class="ls-rule"></div>
+    <div class="ls-center">
+      <div class="ls-prompt">To begin, click your user name</div>
+      <div class="ls-user" id="loginBtn">
+        <div class="ls-avatar">👤</div>
+        <div class="ls-name">User</div>
+        <div class="ls-hint">Click to log on</div>
+      </div>
+    </div>
+    <div class="ls-bottom">
+      <div class="ls-info">After you log on, you can add or change accounts in Control Panel.</div>
     </div>
   </div>
 
   <!-- Taskbar -->
   <div class="xp-taskbar">
-    <button class="start-btn" id="startBtn">&#x1F4BB; start</button>
-    <div class="taskbar-window" id="taskbarBtn">📋 Absolute Ezhuthupetti - Notepad</div>
+    <button class="start-btn" id="startBtn"><svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><rect x="0" y="0" width="8" height="8" fill="#FF3300"/><rect x="10" y="0" width="8" height="8" fill="#33AA00"/><rect x="0" y="10" width="8" height="8" fill="#0066CC"/><rect x="10" y="10" width="8" height="8" fill="#FFAA00"/></svg> start</button>
+    <div class="taskbar-window" id="taskbarBtn">📋 Absolute Ezhuthupetti</div>
     <div class="taskbar-clock" id="clock">12:00 PM</div>
   </div>
 
@@ -1101,7 +1739,114 @@
     const titleBar = win.querySelector('.title-bar')
     const LS_SIZE = 'ezhuthupetti_winsize'
     const LS_POS = 'ezhuthupetti_winpos'
+    const LS_STATE = 'ezhuthupetti_winstate'
+    const LS_POWER = 'ezhuthupetti_power'
     const ANIM_MS = 160
+
+    function saveWinState(s) { localStorage.setItem(LS_STATE, s) }
+
+    // ── Fade into centre, then call onBlack ─────────────────────────────────
+    function doCRTOff(onBlack) {
+      document.documentElement.style.background = '#000'
+      document.body.style.transition = 'transform 0.5s ease-in, opacity 0.5s ease-in'
+      document.body.style.transformOrigin = '50% 50%'
+      document.body.style.transform = 'scale(0.05)'
+      document.body.style.opacity = '0'
+
+      setTimeout(() => {
+        document.body.style.transition = ''
+        document.body.style.transform = ''
+        document.body.style.opacity = ''
+        document.documentElement.style.background = ''
+        sysScreen.style.display = 'none'
+        document.getElementById('shutdownOverlay').style.display = 'block'
+        if (onBlack) onBlack()
+      }, 560)
+    }
+
+    // ── Helpers ───────────────────────────────────────────────────────────────
+    const sysScreen  = document.getElementById('sysScreen')
+    const bootScreen = document.getElementById('bootScreen')
+    const shutdownOverlay = document.getElementById('shutdownOverlay')
+
+    function showSysScreen(msg, duration, then) {
+      shutdownOverlay.style.display = 'none'
+      document.getElementById('sysMsg').textContent = msg
+      sysScreen.style.display = 'flex'
+      setTimeout(() => { then && then() }, duration)
+    }
+
+    function showBootScreen(duration, then) {
+      bootScreen.style.display = 'flex'
+      setTimeout(() => { bootScreen.style.display = 'none'; then && then() }, duration)
+    }
+
+    // ── Power actions ─────────────────────────────────────────────────────────
+    function doShutdown() {
+      showSysScreen('Windows is shutting down...', 3200, () => {
+        doCRTOff(() => {
+          localStorage.removeItem(LS_STATE)
+          localStorage.setItem(LS_POWER, 'off')
+        })
+      })
+    }
+
+    function doRestart() {
+      showSysScreen('Windows is restarting...', 2500, () => {
+        doCRTOff(() => {
+          window.location.reload()
+        })
+      })
+    }
+
+    function doLogOff() {
+      document.body.style.transition = 'opacity 0.35s'
+      document.body.style.opacity = '0'
+      setTimeout(() => {
+        localStorage.removeItem(LS_STATE)
+        localStorage.setItem(LS_POWER, 'logoff')
+        window.location.reload()
+      }, 350)
+    }
+
+    function doSleep() {
+      const sl = document.getElementById('sleepOverlay')
+      sl.style.display = 'block'
+      sl.offsetHeight
+      sl.style.opacity = '1'
+      function wake() {
+        sl.style.opacity = '0'
+        setTimeout(() => { sl.style.display = 'none' }, 600)
+        sl.removeEventListener('click', wake)
+        document.removeEventListener('keydown', wake)
+      }
+      sl.addEventListener('click', wake)
+      document.addEventListener('keydown', wake)
+    }
+
+    // ── On load: shutdown → boot screen → login; logoff → login directly ────
+    const powerState = localStorage.getItem(LS_POWER)
+    if (powerState === 'off') {
+      showBootScreen(3800, () => {
+        document.getElementById('loginScreen').classList.add('visible')
+      })
+    } else if (powerState === 'logoff') {
+      document.getElementById('loginScreen').classList.add('visible')
+    }
+
+    // ── Login button ─────────────────────────────────────────────────────────
+    document.getElementById('loginBtn').addEventListener('click', () => {
+      localStorage.removeItem(LS_POWER)
+      const ls = document.getElementById('loginScreen')
+      ls.style.transition = 'opacity 0.3s'
+      ls.style.opacity = '0'
+      setTimeout(() => {
+        ls.classList.remove('visible')
+        ls.style.opacity = ''
+        ls.style.transition = ''
+        window.location.reload()
+      }, 300)
+    })
 
     // ── Size & position (window is always position:fixed) ───────────────────
     const DEFAULT_W = 860, DEFAULT_H = 580
@@ -1150,9 +1895,35 @@
     function savePos() { localStorage.setItem(LS_POS, JSON.stringify({ x: winX, y: winY })) }
 
     // ── State ───────────────────────────────────────────────────────────────
-    let isMaximized = false, isMinimized = false, isAnimating = false
+    let isMaximized = false, isMinimized = false, isAnimating = false, isClosed = false
     let wasMaximizedOnMinimize = false
     let preMaxW = winW, preMaxH = winH, preMaxX = winX, preMaxY = winY
+
+    // ── Restore persisted window state (no animation) ───────────────────────
+    ;(function applyPersistedState() {
+      const saved = localStorage.getItem(LS_STATE)
+      if (!saved || saved === 'normal') return
+      if (saved === 'minimized') {
+        win.style.display = 'none'
+        taskbarBtn.classList.add('inactive')
+        isMinimized = true
+      } else if (saved === 'closed') {
+        win.style.display = 'none'
+        taskbarBtn.style.display = 'none'
+        isClosed = true
+      } else if (saved === 'maximized' && !isMobile()) {
+        win.style.top = '0'
+        win.style.left = '0'
+        win.style.width = '100vw'
+        win.style.height = 'calc(100vh - 40px)'
+        win.style.borderRadius = '0'
+        win.classList.add('maximized')
+        maxBtn.innerHTML = '&#10697;'
+        maxBtn.title = 'Restore'
+        win.querySelectorAll('.resize-handle').forEach(h => h.style.display = 'none')
+        isMaximized = true
+      }
+    })()
 
     // ── Title-bar drag (move window) ────────────────────────────────────────
     let moving = false, moveOffX, moveOffY
@@ -1221,6 +1992,7 @@
         taskbarBtn.classList.add('inactive')
         isMinimized = true
         isAnimating = false
+        saveWinState('minimized')
       }, ANIM_MS + 20)
     }
 
@@ -1260,6 +2032,7 @@
           win.querySelectorAll('.resize-handle').forEach(h => h.style.display = 'none')
         }
         isAnimating = false
+        saveWinState(isMaximized ? 'maximized' : 'normal')
       }, ANIM_MS + 20)
     }
 
@@ -1284,6 +2057,7 @@
         maxBtn.title = 'Restore'
         isMaximized = true
         isAnimating = false
+        saveWinState('maximized')
       }, ANIM_MS + 20)
     }
 
@@ -1308,6 +2082,7 @@
         maxBtn.title = 'Maximize'
         isMaximized = false
         isAnimating = false
+        saveWinState('normal')
       }, ANIM_MS + 20)
     }
 
@@ -1318,69 +2093,78 @@
     })
 
     // ── Close window ────────────────────────────────────────────────────────
-    let isClosed = false
-
     function doClose() {
       if (isAnimating) return
       isAnimating = true
 
-      const tr = taskbarBtn.getBoundingClientRect()
-      const wr = win.getBoundingClientRect()
-      const tx = tr.left + tr.width / 2 - (wr.left + wr.width / 2)
-      const ty = tr.top + tr.height / 2 - (wr.top + wr.height / 2)
-      const sx = Math.max(0.04, tr.width / wr.width)
-      const sy = Math.max(0.04, tr.height / wr.height)
-
-      win.style.transition = `transform ${ANIM_MS}ms ease-in, opacity ${ANIM_MS}ms ease-in`
-      win.style.transformOrigin = '50% 50%'
-      win.style.transform = `translate(${tx}px,${ty}px) scale(${sx},${sy})`
+      win.style.transition = `opacity ${ANIM_MS}ms ease-in`
       win.style.opacity = '0'
 
       setTimeout(() => {
         win.style.display = 'none'
         win.style.transition = 'none'
-        win.style.transform = ''
         win.style.opacity = ''
-        taskbarBtn.classList.add('inactive')
+        taskbarBtn.style.display = 'none'
         isClosed = true
         isMinimized = false
         isAnimating = false
+        saveWinState('closed')
       }, ANIM_MS + 20)
     }
 
     function doOpenFromClose() {
       if (!isClosed || isAnimating) return
       isAnimating = true
+
+      taskbarBtn.style.display = ''
       win.style.display = 'flex'
-
-      const wr = win.getBoundingClientRect()
-      const tr = taskbarBtn.getBoundingClientRect()
-      const tx = tr.left + tr.width / 2 - (wr.left + wr.width / 2)
-      const ty = tr.top + tr.height / 2 - (wr.top + wr.height / 2)
-      const sx = Math.max(0.04, tr.width / wr.width)
-      const sy = Math.max(0.04, tr.height / wr.height)
-
-      win.style.transition = 'none'
-      win.style.transformOrigin = '50% 50%'
-      win.style.transform = `translate(${tx}px,${ty}px) scale(${sx},${sy})`
       win.style.opacity = '0'
       win.offsetHeight
 
-      win.style.transition = `transform ${ANIM_MS}ms ease-out, opacity ${ANIM_MS}ms ease-out`
-      win.style.transform = ''
+      win.style.transition = `opacity ${ANIM_MS}ms ease-out`
       win.style.opacity = ''
 
       setTimeout(() => {
         win.style.transition = ''
-        taskbarBtn.classList.remove('inactive')
         isClosed = false
         isAnimating = false
+        saveWinState('normal')
       }, ANIM_MS + 20)
     }
 
+    // ── Unsaved-changes guard ───────────────────────────────────────────────
+    const warnOverlay = document.getElementById('warnOverlay')
+    let pendingClose = null
+
+    function maybeClose(onConfirm) {
+      const noteInput = document.getElementById('noteInput')
+      if (noteInput && noteInput.value.trim()) {
+        pendingClose = onConfirm
+        warnOverlay.classList.add('visible')
+      } else {
+        onConfirm()
+      }
+    }
+
+    document.getElementById('warnClose').addEventListener('click', () => {
+      warnOverlay.classList.remove('visible')
+      document.getElementById('noteInput').value = ''
+      if (pendingClose) { pendingClose(); pendingClose = null }
+    })
+
+    document.getElementById('warnStay').addEventListener('click', () => {
+      warnOverlay.classList.remove('visible')
+      pendingClose = null
+    })
+
+    document.getElementById('warnCancel').addEventListener('click', () => {
+      warnOverlay.classList.remove('visible')
+      pendingClose = null
+    })
+
     // ── Wire up buttons ─────────────────────────────────────────────────────
     minBtn.addEventListener('click', doMinimize)
-    win.querySelector('.title-controls .close').addEventListener('click', doClose)
+    win.querySelector('.title-controls .close').addEventListener('click', () => maybeClose(doClose))
     taskbarBtn.addEventListener('click', () => {
       if (isClosed) doOpenFromClose()
       else doRestoreFromMinimize()
@@ -1430,9 +2214,43 @@
       }, isClosed || isMinimized ? ANIM_MS + 40 : 0)
     })
 
+    // ── Turn Off Computer dialog ──────────────────────────────────────────────
+    const turnoffOverlay = document.getElementById('turnoffOverlay')
+
+    function openTurnoffDialog() {
+      turnoffOverlay.classList.add('visible')
+    }
+
+    function closeTurnoffDialog() {
+      turnoffOverlay.classList.remove('visible')
+    }
+
     document.getElementById('smShutdown').addEventListener('click', () => {
       closeStartMenu()
-      doClose()
+      openTurnoffDialog()
+    })
+
+    document.getElementById('smLogOff').addEventListener('click', () => {
+      closeStartMenu()
+      maybeClose(doLogOff)
+    })
+
+    document.getElementById('turnoffClose').addEventListener('click', closeTurnoffDialog)
+    document.getElementById('btnTurnoffCancel').addEventListener('click', closeTurnoffDialog)
+
+    document.getElementById('btnSleep').addEventListener('click', () => {
+      closeTurnoffDialog()
+      doSleep()
+    })
+
+    document.getElementById('btnTurnOff').addEventListener('click', () => {
+      closeTurnoffDialog()
+      maybeClose(doShutdown)
+    })
+
+    document.getElementById('btnRestart').addEventListener('click', () => {
+      closeTurnoffDialog()
+      maybeClose(doRestart)
     })
 
     // ── Help dialog ─────────────────────────────────────────────────────────

@@ -833,6 +833,8 @@
       border: 1px solid #333;
       overflow: hidden;
       position: relative;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 22%, black 78%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 22%, black 78%, transparent 100%);
     }
 
     .boot-runner {
@@ -841,18 +843,32 @@
       bottom: 1px;
       display: flex;
       gap: 3px;
-      animation: boot-march 1.3s linear infinite;
+      animation: boot-march 1.6s ease-in-out infinite;
     }
 
     .boot-block {
       width: 18px;
       flex-shrink: 0;
       background: linear-gradient(to bottom, #5ad0f0, #1898c8);
+      border-radius: 1px;
+      animation: boot-block-glow 1.6s ease-in-out infinite;
     }
 
+    .boot-block:nth-child(1) { animation-delay: 0s; }
+    .boot-block:nth-child(2) { animation-delay: 0.1s; }
+    .boot-block:nth-child(3) { animation-delay: 0.2s; }
+    .boot-block:nth-child(4) { animation-delay: 0.3s; }
+    .boot-block:nth-child(5) { animation-delay: 0.4s; }
+    .boot-block:nth-child(6) { animation-delay: 0.5s; }
+
     @keyframes boot-march {
-      from { transform: translateX(-84px); }
-      to   { transform: translateX(0px); }
+      0%   { transform: translateX(-110px); }
+      100% { transform: translateX(10px); }
+    }
+
+    @keyframes boot-block-glow {
+      0%, 100% { opacity: 0.5; }
+      50%       { opacity: 1; }
     }
 
     /* ── Sleep overlay ── */
@@ -1543,7 +1559,9 @@
 
       <div class="notepad-toolbar">
         <span>New note:</span>
-        <button class="xp-btn" id="saveBtn" style="margin-left:auto">Save</button>
+        <button class="xp-btn" id="refreshBtn" style="margin-left:auto">Refresh</button>
+        <button class="xp-btn" id="pasteBtn">Paste</button>
+        <button class="xp-btn" id="saveBtn">Save</button>
       </div>
 
       <div class="notes-header">Saved Notes</div>
@@ -1785,7 +1803,7 @@
     function doShutdown() {
       showSysScreen('Windows is shutting down...', 3200, () => {
         doCRTOff(() => {
-          localStorage.removeItem(LS_STATE)
+          localStorage.setItem(LS_STATE, 'closed')
           localStorage.setItem(LS_POWER, 'off')
         })
       })
@@ -1803,7 +1821,6 @@
       document.body.style.transition = 'opacity 0.35s'
       document.body.style.opacity = '0'
       setTimeout(() => {
-        localStorage.removeItem(LS_STATE)
         localStorage.setItem(LS_POWER, 'logoff')
         window.location.reload()
       }, 350)
@@ -2491,6 +2508,18 @@
     noteInput.addEventListener('keydown', e => {
       if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) saveNote()
     })
+
+    document.getElementById('pasteBtn').addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText()
+        noteInput.value += text
+        noteInput.focus()
+      } catch {
+        setStatus('Clipboard access denied.', true)
+      }
+    })
+
+    document.getElementById('refreshBtn').addEventListener('click', loadNotes)
 
     loadNotes()
   </script>
